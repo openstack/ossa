@@ -1,0 +1,52 @@
+date: 2026-12-02
+
+id: OSSA-2026-054
+
+title: Ironic autodetect deploy interface can skip first cleaning
+
+description: >
+    Jed Preist reported an issue in Ironic's autodetect deploy_interface.
+    A step-based workflow, such as cleaning, may silently be skipped
+    when it is attempted before a successful deployment.
+
+    Deployments that moved existing ACTIVE nodes to the autodetect
+    deploy interface are the most likely to be impacted by this issue,
+    since the next step-based workflow typically run -- automated
+    cleaning -- would be skipped.
+
+affected-products:
+  - product: ironic
+    version: '>=35.0.0 <35.2.1, >=36.0.0 <39.0.0'
+
+vulnerabilities:
+  - cve-id: CVE-2026-74250
+
+reporters:
+  - name: Jed Preist
+    affiliation: StackHPC
+    reported:
+      - CVE-2026-74250
+
+issues:
+  links:
+    - https://launchpad.net/bugs/2163017
+
+reviews:
+  2026.2/hibiscus:
+    - https://review.opendev.org/1000074
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1014083
+
+  bugfix/38.0:
+    - https://review.opendev.org/1002838
+
+  bugfix/37.0:
+    - https://review.opendev.org/1018684
+
+notes:
+  - Patches for bugfix/37.0 and bugfix/38.0 are provided as a courtesy. New
+    releases will not be cut for these branches.
+  - Patches are not needed for 2027.1/indri as the fix was merged before
+    development opened on that branch.
+
