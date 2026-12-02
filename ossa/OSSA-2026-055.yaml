@@ -1,0 +1,57 @@
+date: 2026-12-03
+
+id: OSSA-2026-055
+
+title: 'Nova: Unauthorized volume access after failed rebuild of volume backed instance'
+
+description: |
+  Jan Wasilewski from Atman reported a vulnerability in Nova
+  compute.  Unauthorized access to a volume can occur after a hard
+  reboot or start of a volume backed instance that underwent a
+  failure during the reimaging phase of an instance rebuild.  In
+  such a case the volume connection_info from the instance may refer
+  to a device that has been reused by the compute host in the
+  interim, leading to the instance attaching to another project's
+  volume.  This can happen for the instance's boot volume or for its
+  data volumes.
+
+  A failure that triggers this condition may be forced by causing a
+  timeout to occur during volume reimaging by requesting an image
+  whose virtual size is much larger than its Glance-reported size.
+  This can be done accidentally or intentionally by any authorized
+  user who has permission to create and rebuild a server.
+
+  Only deployments with iSCSI or FC volumes are affected.
+
+affected-products:
+  - product: nova
+    version: '>=26.0.0 <32.2.2, >=33.0.0 <33.0.3, >=34.0.0 <34.0.1'
+
+vulnerabilities:
+  - cve-id: CVE-2026-132810
+
+reporters:
+  - name: Jan Wasilewski
+    affiliation: Atman
+
+issues:
+  links:
+    - https://launchpad.net/bugs/2170617
+
+reviews:
+  2027.1/indri (development):
+    - https://review.opendev.org/1018828
+
+  2026.2/hibiscus:
+    - https://review.opendev.org/1018829
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1018830
+
+  2025.2/flamingo:
+    - https://review.opendev.org/1018831
+
+notes:
+  - Support for volume backed server rebuild was introduced in the
+    Compute API microversion 2.93 (OpenStack Zed release, Nova
+    26.0.0).
