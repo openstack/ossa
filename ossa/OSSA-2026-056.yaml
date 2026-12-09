@@ -8,7 +8,7 @@ description: |
   Tuomo Tanskanen of Ericsson Software Technology discovered a
   vulnerability in Ironic API. An unauthenticated client can send
   a request to GET /v1/lookup which returns the agent token
-  unredacted. Unlike OSSA-0106, this requires no race and also can
+  unredacted. Unlike OSSN-0106, this requires no race and also can
   be used to extract tokens even when a node is using a virtual
   media-based boot interface.
 
