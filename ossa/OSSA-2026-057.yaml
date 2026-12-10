@@ -1,0 +1,45 @@
+date: 2026-12-10
+
+id: OSSA-2026-057
+
+title: Skyline Prometheus query API leaks metrics across projects
+
+description: |
+  Daniel Gines from Estabilis reported a vulnerability in
+  skyline-apiserver's Prometheus query API. By rewriting the
+  project_id label inside a PromQL expression, any authenticated user
+  may read any series stored in the Prometheus server configured for
+  Skyline, including other projects' metrics and
+  platform/infrastructure metrics, resulting in cross-project
+  information disclosure. Only deployments where skyline-apiserver is
+  configured with a Prometheus endpoint are affected.
+
+affected-products:
+  - product: skyline-apiserver
+    version: '>=1.0.0 <7.0.1, ==8.0.0, ==9.0.0'
+
+vulnerabilities:
+  - cve-id: CVE-2026-131921
+
+reporters:
+  - name: Daniel Gines
+    affiliation: Estabilis
+    reported:
+      - CVE-2026-131921
+
+issues:
+  links:
+    - https://launchpad.net/bugs/2172655
+
+reviews:
+  2027.1/indri (development):
+    - https://review.opendev.org/1020031
+
+  2026.2/hibiscus:
+    - https://review.opendev.org/1020032
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1020033
+
+  2025.2/flamingo:
+    - https://review.opendev.org/1020034
