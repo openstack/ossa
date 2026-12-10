@@ -1,0 +1,61 @@
+date: 2026-12-10
+
+id: OSSA-2026-058
+
+title: Mistral X-Target headers allow cross-tenant resource access
+
+description: |
+  Yuliang Xiao, an independent researcher, reported a vulnerability in
+  Mistral's request context handling. By sending X-Target-* headers with an
+  arbitrary project ID, any authenticated user may read, create, update or
+  delete another project's workflows, executions, action executions, cron
+  triggers and environments. Only deployments with [pecan] auth_enable=True
+  and no edge proxy stripping X-Target-* headers are affected.
+
+affected-products:
+  - product: mistral
+    version: '>=3.0.0 <21.0.1, ==22.0.0, ==23.0.0'
+
+vulnerabilities:
+  - cve-id: CVE-2026-144709
+
+reporters:
+  - name: Yuliang Xiao
+    affiliation: Independent
+    reported:
+      - CVE-2026-144709
+
+issues:
+  links:
+    - https://launchpad.net/bugs/2168954
+
+reviews:
+  2027.1/indri (development):
+    - https://review.opendev.org/1020035
+
+  2026.2/hibiscus:
+    - https://review.opendev.org/1020047
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1020057
+
+  2025.2/flamingo:
+    - https://review.opendev.org/1020060
+
+notes:
+  - The fixes are merged as a series with a related hardening of the
+    trust handed to target cloud actions; all of these are proposed
+    under the same bug report.
+  - The mistral-extra plugin is not affected by this vulnerability
+    itself, but it relies on the faulty code in Mistral. Companion
+    patches that adapt its OpenStack actions to the fixed Mistral code
+    are proposed for master (https://review.opendev.org/1020037 and
+    https://review.opendev.org/1020038) and for the maintained stable
+    branches (https://review.opendev.org/1020051 and
+    https://review.opendev.org/1020052 for 2026.2,
+    https://review.opendev.org/1020053 and
+    https://review.opendev.org/1020054 for 2026.1, and
+    https://review.opendev.org/1020055 and
+    https://review.opendev.org/1020056 for 2025.2). Deployments
+    running the mistral-extra plugin should apply these alongside the
+    fixes listed above.
