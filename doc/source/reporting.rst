@@ -23,6 +23,16 @@ is:
   page before submitting it. This will make the bug Private and only accessible
   to the Vulnerability Management Team.
 
+* Remember to mention the version(s) of relevant OpenStack software in which
+  you encountered the bug, as well as where you obtained it and how you
+  installed it.
+
+* When possible, including a simple reproducer for your primary exploit
+  scenario helps with confirming report legitimacy. Any suggested fixes, for
+  example patches you may have already written to mitigate the discovered risk
+  on your own production systems, may also benefit the project maintainers
+  tasked with developing upstream fixes.
+
 * If the issue is extremely sensitive or you're otherwise unable to use the
   bug tracker directly, please send an E-mail message to one or more of the
   :doc:`vmt`'s members. You're encouraged to encrypt messages to their OpenPGP
