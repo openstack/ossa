@@ -1,0 +1,57 @@
+date: 2026-12-16
+
+id: OSSA-2026-059
+
+title: Manila IPv6 access rule injection exposes NFS server root file system
+
+description: |
+  Ozgun Kultekin from wakefield.co reported a vulnerability in Manila's
+  validation of IP access rules. By adding an access rule with a crafted
+  IPv6 scope identifier to an NFS share, an authenticated project member
+  may inject entries into the NFS exports of the machine serving the share
+  (the manila-share manager host itself with the LVM driver). This lets
+  them export that machine's entire root file system read-write to any
+  client, resulting in full root compromise of that machine. Only
+  deployments running Python 3.9 or later with the LVM or generic share
+  drivers, or out-of-tree drivers that write IP access rules into NFS
+  export configuration, are affected.
+
+affected-products:
+  - product: manila
+    version: '>=5.0.0 <21.0.4, >=22.0.0 <22.0.3, >=23.0.0 <23.0.2'
+
+reporters:
+  - name: Ozgun Kultekin
+    affiliation: wakefield.co
+
+issues:
+  links:
+    - https://launchpad.net/bugs/2175658
+
+reviews:
+  2027.1/indri (development):
+    - https://review.opendev.org/1020677
+
+  2026.2/hibiscus:
+    - https://review.opendev.org/1021074
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1021075
+
+  2025.2/flamingo:
+    - https://review.opendev.org/1021076
+
+  2025.1/epoxy (unmaintained):
+    - https://review.opendev.org/1021077
+
+  2024.1/dalmatian (unmaintained):
+    - https://review.opendev.org/1021078
+
+notes:
+  - Patches for unmaintained branches are provided as a courtesy.
+  - A CVE was requested from MITRE on 2026-12-14 and will be added to
+    this advisory by errata once assigned.
+  - The fix rejects new IP access rules with an IPv6 scope identifier
+    and sets existing ones to error, but does not remove exports already
+    injected. Operators should check affected hosts for unexpected
+    exports and rotate credentials on any host where one is found.
