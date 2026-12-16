@@ -4,8 +4,21 @@ id: OSSA-2026-052
 
 title: keystonemiddleware ReDoS in AppCred access_rules processing
 
-errata: >
-  MITRE assigned CVE-2026-131922 for this vulnerability on 2026-11-18.
+errata: |
+  - **Errata 1:** MITRE assigned CVE-2026-131922 for this vulnerability on
+    2026-11-18.
+
+  - **Errata 2:** The changes referenced in the original advisory were
+    abandoned and replaced. During public review, Andriy Kurilin from Mirantis
+    identified a second amplification vector. Adjacent wildcards such as
+    '**' can cause polynomial backtracking, in addition to the unescaped
+    regular expression metacharacters described in the original
+    advisory. The team has published newer changes that resolve this
+    new finding as well as the original flaw. Deployments that applied
+    the original patches should switch to the Errata 2 patches. The VMT
+    regrets publishing an advisory whose referenced changes were subsequently
+    abandoned, and is strengthening its processes so that advisories
+    are durable.
 
 description: >
   Rock Xu reported a vulnerability in keystonemiddleware access rule path
@@ -30,24 +43,30 @@ issues:
 
 reviews:
   2027.1/indri (development):
-    - https://review.opendev.org/1016057
+    - '**Original** https://review.opendev.org/1016057'
+    - '**Errata 2** https://review.opendev.org/1016292'
 
   2026.2/hibiscus (stable):
-    - https://review.opendev.org/1016058
+    - '**Original** https://review.opendev.org/1016058'
+    - '**Errata 2** https://review.opendev.org/1016932'
 
   2026.1/gazpacho (stable):
-    - https://review.opendev.org/1016059
+    - '**Original** https://review.opendev.org/1016059'
+    - '**Errata 2** https://review.opendev.org/1017120'
 
   2025.2/flamingo (stable):
-    - https://review.opendev.org/1016060
+    - '**Original** https://review.opendev.org/1016060'
+    - '**Errata 2** https://review.opendev.org/1017121'
 
   2025.1/epoxy (unmaintained):
-    - https://review.opendev.org/1016061
+    - '**Original** https://review.opendev.org/1016061'
+    - '**Errata 2** https://review.opendev.org/1017150'
 
 notes:
   - The unmaintained/2025.1 branch is not actively maintained and no longer
     receives new releases, but a patch is being provided as a convenience.
 
 errata_history:
+  - 2026-12-16 - Errata 2
   - 2026-11-18 - Errata 1
   - 2026-11-17 - Original Version
