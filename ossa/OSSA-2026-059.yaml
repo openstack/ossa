@@ -4,6 +4,9 @@ id: OSSA-2026-059
 
 title: Manila IPv6 access rule injection exposes NFS server root file system
 
+errata: >
+  MITRE assigned CVE-2026-154844 for this vulnerability on 2026-12-17.
+
 description: |
   Ozgun Kultekin from wakefield.co reported a vulnerability in Manila's
   validation of IP access rules. By adding an access rule with a crafted
@@ -19,6 +22,9 @@ description: |
 affected-products:
   - product: manila
     version: '>=5.0.0 <21.0.4, >=22.0.0 <22.0.3, >=23.0.0 <23.0.2'
+
+vulnerabilities:
+  - cve-id: CVE-2026-154844
 
 reporters:
   - name: Ozgun Kultekin
@@ -55,3 +61,7 @@ notes:
     and sets existing ones to error, but does not remove exports already
     injected. Operators should check affected hosts for unexpected
     exports and rotate credentials on any host where one is found.
+
+errata_history:
+  - 2026-12-17 - Errata 1
+  - 2026-12-16 - Original Version
