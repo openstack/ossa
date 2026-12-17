@@ -1,0 +1,48 @@
+date: 2026-12-17
+
+id: OSSA-2026-060
+
+title: glance_store single-tenant Swift SSRF leaks configured application credential
+
+description: |
+  Abhishek Kekane from Red Hat reported a vulnerability in
+  glance_store's single-tenant Swift store driver. By adding an image
+  location whose Swift URI points at a host they control, an
+  authenticated user may cause Glance to authenticate against the
+  attacker's endpoint using the configured Swift application
+  credential, resulting in disclosure of a persistent
+  service-account credential that can be reused to access Swift (and
+  any other APIs the credential authorizes) as the Glance service
+  account until it is rotated. Only deployments using the
+  single-tenant Swift store (swift_store_multi_tenant = False) with
+  application credentials configured, and where untrusted users can
+  add image locations, are affected.
+
+affected-products:
+  - product: glance_store
+    version: '>=5.4.0 <5.7.1, ==5.8.0'
+
+vulnerabilities:
+  - cve-id: CVE-2026-144710
+
+reporters:
+  - name: Abhishek Kekane
+    affiliation: Red Hat
+
+issues:
+  links:
+    - https://bugs.launchpad.net/glance-store/+bug/2168796
+
+reviews:
+  2027.1/indri (development):
+    - https://review.opendev.org/1021210
+
+  2026.2/hibiscus:
+    - https://review.opendev.org/1021211
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1021212
+
+notes:
+  - Swift application-credential support was added in the
+    2026.1/gazpacho cycle; older series are not affected.
