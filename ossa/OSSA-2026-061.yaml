@@ -1,0 +1,49 @@
+date: 2026-12-17
+
+id: OSSA-2026-061
+
+title: Image ownership can be changed through the JSON-PATCH add operation
+
+description: |
+  Grzegorz Grasza from Red Hat reported a vulnerability in Glance's
+  image update API, later independently reported by Lucas Henry and
+  Ozgun Kultekin. The JSON-PATCH "add" operation does not enforce the
+  administrator-only restriction on changing an image's owner that
+  the "replace" operation enforces. A project member may therefore
+  transfer an image they own to another project, counting it against
+  that project's quota, or drop the owner entirely, leaving the image
+  outside all quotas and, with the default secure-RBAC policies,
+  invisible to non-administrative users. Only deployments using the
+  Glance v2 API are affected.
+
+affected-products:
+  - product: glance
+    version: '>=11.0.0 <31.1.1, ==32.0.0, ==33.0.0'
+
+vulnerabilities:
+  - cve-id: CVE-2026-145740
+
+reporters:
+  - name: Grzegorz Grasza
+    affiliation: Red Hat
+  - name: Lucas Henry
+    affiliation: OVHcloud
+  - name: Ozgun Kultekin
+    affiliation: wakefield.co
+
+issues:
+  links:
+    - https://bugs.launchpad.net/glance/+bug/2173517
+
+reviews:
+  2027.1/indri (development):
+    - https://review.opendev.org/1021206
+
+  2026.2/hibiscus:
+    - https://review.opendev.org/1021207
+
+  2026.1/gazpacho:
+    - https://review.opendev.org/1021208
+
+  2025.2/flamingo:
+    - https://review.opendev.org/1021209
